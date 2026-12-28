@@ -36,6 +36,11 @@ stdenv.mkDerivation (finalAttrs: {
       url = "https://github.com/stevegrubb/libcap-ng/commit/b346f998af31febfb7d0915d0cf5e633a5262e88.patch";
       hash = "sha256-b+OOY4XFXxK7sAH8/PUJ8oDPVtH84LYrzcEvhPfB9QI=";
     })
+  ]
+  ++ lib.optionals (stdenv.hostPlatform.is32bit) [
+    # fix build on 32-bit
+    # backport vendored from https://github.com/stevegrubb/libcap-ng/commit/1ae238f4d5826980b89b8a061068ac99e5aca263
+    ./fix-32bit.patch
   ];
 
   # NEWS needs to exist or else the build fails
